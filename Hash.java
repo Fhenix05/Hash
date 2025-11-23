@@ -1,0 +1,34 @@
+import java.io.*;
+import java.util.*;
+
+public class Hash {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Ingresa la ruta del archivo de texto a ordenar: ");
+        String rutaEntrada = sc.nextLine();
+
+        System.out.print("Ingresa la ruta donde se guardará el archivo ordenado: ");
+        String rutaSalida = sc.nextLine();
+
+        HashMap<String, Integer> tabla = new HashMap<>();
+
+        try {
+            BufferedReader br = new BufferedReader(new FileReader(rutaEntrada));
+            String linea;
+
+            while ((linea = br.readLine()) != null) {
+                String[] partes = linea.split(":");
+
+                if (partes.length == 2) {
+                    String clave = partes[0].trim();      // <-- limpia espacios
+                    String valor = partes[1].trim();      // <-- limpia espacios
+
+                    tabla.put(clave, Integer.parseInt(valor));
+                }
+            }
+            br.close();
+    }
+}
