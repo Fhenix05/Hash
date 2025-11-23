@@ -30,5 +30,9 @@ public class Hash {
                 }
             }
             br.close();
+
+            List<Map.Entry<String, Integer>> lista = new ArrayList<>(tabla.entrySet());
+            lista.sort(Map.Entry.comparingByValue());
+
     }
 }
