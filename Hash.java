@@ -34,5 +34,22 @@ public class Hash {
             List<Map.Entry<String, Integer>> lista = new ArrayList<>(tabla.entrySet());
             lista.sort(Map.Entry.comparingByValue());
 
+            BufferedWriter bw = new BufferedWriter(new FileWriter(rutaSalida));
+
+            for (Map.Entry<String, Integer> entrada : lista) {
+                bw.write(entrada.getKey() + ":" + entrada.getValue());
+                bw.newLine();
+            }
+
+            bw.close();
+
+            System.out.println("Archivo ordenado creado correctamente en:");
+            System.out.println(rutaSalida);
+
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        sc.close();
     }
 }
